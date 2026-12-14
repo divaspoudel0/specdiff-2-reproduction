@@ -1,7 +1,7 @@
 {
   "seed": 0,
   "cache_dir": "cache",
-  "output_dir": "runs/strong_baseline",
+  "output_dir": "runs/streak_strong",
   "data": {
     "train_rows": 12000,
     "seq_len": 128
@@ -19,8 +19,8 @@
     "learning_rate": 0.0003
   },
   "alignment": {
-    "mode": "none",
-    "steps": 0,
+    "mode": "streak",
+    "steps": 1200,
     "gamma": 8,
     "learning_rate": 0.0001,
     "teacher_temperature": 1.0
