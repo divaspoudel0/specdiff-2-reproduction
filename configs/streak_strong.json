@@ -1,0 +1,43 @@
+{
+  "seed": 0,
+  "cache_dir": "cache",
+  "output_dir": "runs/streak_strong",
+  "data": {
+    "train_rows": 12000,
+    "seq_len": 128
+  },
+  "models": {
+    "verifier": {"d_model": 384, "n_layer": 6, "n_head": 6, "dropout": 0.0},
+    "diffusion_drafter": {"d_model": 384, "n_layer": 4, "n_head": 6, "dropout": 0.0},
+    "ar_drafter": {"d_model": 256, "n_layer": 2, "n_head": 4, "dropout": 0.0}
+  },
+  "train": {
+    "verifier_steps": 8000,
+    "drafter_steps": 20000,
+    "ar_drafter_steps": 4000,
+    "batch_size": 32,
+    "learning_rate": 0.0003
+  },
+  "alignment": {
+    "mode": "streak",
+    "steps": 1200,
+    "gamma": 8,
+    "learning_rate": 0.0001,
+    "teacher_temperature": 1.0
+  },
+  "eval": {
+    "gamma": 8,
+    "temperature": 1.0,
+    "diffusion_steps": 1,
+    "drafts_k": 1,
+    "self_selection": false,
+    "max_new_tokens": 128,
+    "sweep_prompts": 12,
+    "sweep_max_new_tokens": 64,
+    "k_sweep": [1, 2, 4, 8],
+    "temperature_sweep": [0.1, 1.0, 1.5, 2.0],
+    "gamma_sweep": [4, 8, 16],
+    "diffusion_steps_sweep": [1, 2, 4],
+    "lossless_trials": 300
+  }
+}

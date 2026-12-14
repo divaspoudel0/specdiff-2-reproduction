@@ -10,7 +10,7 @@ The paper evaluates Qwen2.5-72B / LLaMA-2-70B verifiers with 7B diffusion drafte
 - Self-selection acceptance exactly as the paper's Equation 7: sample K drafts from one set of diffusion marginals, score each draft by the sum of cumulative products of verifier token probabilities, verify the highest-scoring draft.
 - Metrics: mean accepted streak and tokens per draft (accepted streak + 1), conditional position-wise acceptance, tokens per second against vanilla verifier decoding run with the same implementation, and a first-token distribution test for standard speculative sampling.
 
-Experiment variants are recorded as configuration changes in `configs/active.json` on separate branches: baseline unaligned diffusion drafting, streak-distillation, first-position distillation, mean distillation, self-selection at inference, and the combined aligned plus self-selection setting. Each run writes `results.json` and `summary.csv` under its configured output directory.
+All experiment variants live on `main` as named configuration files under `configs/` (`baseline_3k.json`, `strong_8k_20k_4k.json`, `streak_strong.json`, `ar_first_strong.json`, `distillspec_strong.json`, `self_selection_strong.json`, `combined_strong.json`, plus the preserved first-round `first_round_*.json` settings; `active.json` matches the combined configuration). Measured results for every variant are tabulated in `RESULTS.md`. Each run writes `results.json` and `summary.csv` under its configured output directory.
 
 ## Layout
 
@@ -21,7 +21,8 @@ Experiment variants are recorded as configuration changes in `configs/active.jso
 - `specdiff2/evaluate.py`: aggregation, teacher-forced position-wise acceptance, and the lossless first-token test.
 - `specdiff2/run.py`: entry point that trains or loads cached weights, applies the configured alignment, runs all sweeps, and writes results.
 - `specdiff2/progress.py`: stage progress lines for run tracking.
-- `configs/active.json`: the complete configuration for a branch.
+- `configs/`: one complete configuration per experiment variant; `active.json` is the combined default.
+- `RESULTS.md`: observed numbers per variant and claim assessments.
 
 ## Running
 
