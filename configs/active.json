@@ -1,7 +1,7 @@
 {
   "seed": 0,
   "cache_dir": "cache",
-  "output_dir": "runs/baseline",
+  "output_dir": "runs/strong_baseline",
   "data": {
     "train_rows": 12000,
     "seq_len": 128
@@ -12,9 +12,9 @@
     "ar_drafter": {"d_model": 256, "n_layer": 2, "n_head": 4, "dropout": 0.0}
   },
   "train": {
-    "verifier_steps": 3000,
-    "drafter_steps": 3000,
-    "ar_drafter_steps": 1500,
+    "verifier_steps": 8000,
+    "drafter_steps": 20000,
+    "ar_drafter_steps": 4000,
     "batch_size": 32,
     "learning_rate": 0.0003
   },
