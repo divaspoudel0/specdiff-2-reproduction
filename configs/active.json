@@ -1,7 +1,7 @@
 {
   "seed": 0,
   "cache_dir": "cache",
-  "output_dir": "runs/streak_strong",
+  "output_dir": "runs/streak_selfsel_strong",
   "data": {
     "train_rows": 12000,
     "seq_len": 128
@@ -27,10 +27,10 @@
   },
   "eval": {
     "gamma": 8,
-    "temperature": 1.0,
+    "temperature": 1.5,
     "diffusion_steps": 1,
-    "drafts_k": 1,
-    "self_selection": false,
+    "drafts_k": 8,
+    "self_selection": true,
     "max_new_tokens": 128,
     "sweep_prompts": 12,
     "sweep_max_new_tokens": 64,
